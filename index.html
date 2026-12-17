@@ -63,7 +63,7 @@ const CONFIG = {
   ofertas: [
     {
       ativo: true,
-      selo: "Oferta da Semana",
+      selo: "Disponível",
       titulo: "iPhone 13 128GB Seminovo",
       descricao: "Revisado, com garantia e bateria testada. Poucas unidades.",
       imagem: "",
@@ -71,7 +71,7 @@ const CONFIG = {
     },
     {
       ativo: true,
-      selo: "Mais Pedido",
+      selo: "Disponível",
       titulo: "Perfumes Árabes Importados",
       descricao: "Lattafa, Armaf e outros — fixação absurda e preço justo.",
       imagem: "",
@@ -79,7 +79,7 @@ const CONFIG = {
     },
     {
       ativo: false,   // ← mude para true para ativar a 3ª oferta
-      selo: "Novidade",
+      selo: "Disponível",
       titulo: "Smartwatch Série Nova",
       descricao: "Chegou agora! Pronta entrega.",
       imagem: "",
@@ -136,9 +136,13 @@ const CONFIG = {
     saudacao: "Olá! Vim pelo site da TopCell Imports e gostaria de ",
     duvidaTitulo: "Ficou com alguma dúvida?",
     duvidaSub: "Escreva aqui e sua pergunta chega direto no WhatsApp da loja.",
+    ofertasEyebrow: "Pronta entrega",
+    ofertasTitulo: "Itens disponíveis agora",   // a última palavra fica dourada
+    ofertasSub: "Produtos selecionados que temos na loja. O estoque muda rápido, então confirme a disponibilidade no WhatsApp.",
+    botaoOferta: "Consultar este item",
     disponibilidade: "Verificar disponibilidade",   // texto fixo da caixinha das ofertas
     mensagemGeral: "Olá! Vim pelo site da TopCell Imports e gostaria de solicitar uma cotação.",
-    mensagemOferta: "Olá! Vim pelo site da TopCell Imports e tenho interesse na oferta: ",
+    mensagemOferta: "Olá! Vim pelo site da TopCell Imports e gostaria de saber se este item está disponível: ",
     badges: [
       { icone: "card",  texto: "Parcelamento em até 12x" },
       { icone: "truck", texto: "Pronta Entrega e Encomenda" },
@@ -490,9 +494,9 @@ nav.links a.active{color:var(--gold)}
   <section id="destaques" hidden>
     <div class="container">
       <div class="sec-head rv">
-        <span class="eyebrow">Oportunidades</span>
-        <h2>Destaque da <span>Semana</span></h2>
-        <p>Ofertas selecionadas, por tempo e estoque limitados.</p>
+        <span class="eyebrow" id="ofEyebrow"></span>
+        <h2 id="ofTitle"></h2>
+        <p id="ofSub"></p>
       </div>
       <div class="offers" id="offers"></div>
     </div>
@@ -642,6 +646,9 @@ nav.links a.active{color:var(--gold)}
   $('#badges').innerHTML = C.textos.badges.map(b=>`<div class="badge">${svg(b.icone)}<span>${esc(b.texto)}</span></div>`).join('');
 
   // Ofertas
+  $('#ofEyebrow').textContent = C.textos.ofertasEyebrow;
+  $('#ofTitle').innerHTML = esc(C.textos.ofertasTitulo).replace(/(\S+)$/,'<span>$1</span>');
+  $('#ofSub').textContent = C.textos.ofertasSub;
   const ativas = C.ofertas.filter(o=>o.ativo).slice(0,3);
   if(ativas.length){
     $('#destaques').hidden = false;
@@ -652,7 +659,7 @@ nav.links a.active{color:var(--gold)}
         <h3>${esc(o.titulo)}</h3>
         <p>${esc(o.descricao)}</p>
         <div class="price">${svg('shield')} ${esc(C.textos.disponibilidade)}</div>
-        <a class="btn btn-wa" target="_blank" rel="noopener" href="${wa(C.textos.mensagemOferta + o.titulo + '.')}">${svg('whatsapp')} Quero essa oferta</a>
+        <a class="btn btn-wa" target="_blank" rel="noopener" href="${wa(C.textos.mensagemOferta + o.titulo + '.')}">${svg('whatsapp')} ${esc(C.textos.botaoOferta)}</a>
       </article>`).join('');
   }
 
