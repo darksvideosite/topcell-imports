@@ -87,6 +87,26 @@ const CONFIG = {
     }
   ],
 
+  /* ── 2.5) PRODUTOS SELECIONADOS (barra lateral na vitrine) ─────────
+     Escolha os produtos que quer destacar e escreva 2 motivos curtos
+     do "porquê comprar". ativo:false esconde. Até 10 itens.
+     "imagem": foto do produto (ex.: "fotos/iphones-card.jpg").
+     OBS.: os modelos abaixo são EXEMPLOS — troque pelos que a loja tem. */
+  produtos: [
+    { ativo: true, titulo: "iPhone 13 Seminovo", tag: "Queridinho", imagem: "fotos/iphones-card.jpg",
+      porque: ["Câmeras ótimas e desempenho de sobra, ainda hoje", "iPhone de verdade gastando bem menos que um novo"] },
+    { ativo: true, titulo: "Xiaomi Redmi Note", tag: "Custo-benefício", imagem: "fotos/xiaomi-card.jpg",
+      porque: ["Tela grande e bateria que aguenta o dia todo", "Muita ficha técnica por um preço acessível"] },
+    { ativo: true, titulo: "PlayStation 5", tag: "Diversão", imagem: "fotos/videogames-card.jpg",
+      porque: ["Jogos com gráficos incríveis e carregamento rápido", "Diversão para a casa toda, na TV"] },
+    { ativo: true, titulo: "Perfumes Árabes", tag: "Fixação longa", imagem: "fotos/perfumes-card.jpg",
+      porque: ["Aroma marcante que dura o dia inteiro", "Sofisticação com ótimo custo-benefício"] },
+    { ativo: true, titulo: "Smartwatch / Relógio", tag: "Estilo + tecnologia", imagem: "fotos/relogios-card.jpg",
+      porque: ["Notificações e saúde direto no pulso", "Visual moderno para trabalho e dia a dia"] },
+    { ativo: true, titulo: "Moto Elétrica", tag: "Economia", imagem: "fotos/motos-card.jpg",
+      porque: ["Sem gasolina: gasto muito menor por quilômetro", "Silenciosa, prática e de manutenção simples"] }
+  ],
+
   /* ── 3) CATEGORIAS (mensagem do WhatsApp personalizada em cada) ── */
   /* "imagem": opcional em cada categoria, ex.: imagem: "fotos/iphones.jpg" */
   categorias: [
@@ -136,6 +156,9 @@ const CONFIG = {
     saudacao: "Olá! Vim pelo site da TopCell Imports e gostaria de ",
     duvidaTitulo: "Ficou com alguma dúvida?",
     duvidaSub: "Escreva aqui e sua pergunta chega direto no WhatsApp da loja.",
+    produtosTitulo: "Produtos selecionados para você",
+    produtosSub: "Veja por que vale a pena. Deslize para o lado e toque para consultar.",
+    botaoProduto: "Consultar este produto",
     ofertasEyebrow: "Pronta entrega",
     ofertasTitulo: "Itens disponíveis agora",   // a última palavra fica dourada
     ofertasSub: "Produtos selecionados que temos na loja. O estoque muda rápido, então confirme a disponibilidade no WhatsApp.",
@@ -239,7 +262,7 @@ h1{font-size:clamp(2rem,8vw,3.5rem);font-weight:900;line-height:1.1;letter-spaci
 .offers{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scroll-behavior:smooth;padding:6px 20px 18px;margin:0 -20px;
   -webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold) transparent;outline:none}
 .offers::-webkit-scrollbar{height:6px}.offers::-webkit-scrollbar-thumb{background:var(--gold);border-radius:6px}
-.offers > .offer{flex:0 0 78%;max-width:340px;min-width:0;scroll-snap-align:start}
+.offers > .offer,.offers > .pcard{flex:0 0 78%;max-width:340px;min-width:0;scroll-snap-align:start}
 .car-btn{display:none;position:absolute;top:45%;z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);
   background:rgba(13,13,13,.85);color:var(--gold-2);font-size:1.6rem;line-height:1;cursor:pointer;transition:.2s}
 .car-btn:hover{background:var(--gold);color:#111}
@@ -418,6 +441,22 @@ nav.links a.active{color:var(--gold)}
 @media(min-width:960px){.hero-bg::after{background:linear-gradient(90deg,rgba(13,13,13,.9) 0%,rgba(13,13,13,.55) 50%,rgba(13,13,13,.15) 100%),linear-gradient(180deg,transparent 70%,var(--black) 100%)}}
 @media (prefers-reduced-motion:reduce){.hero-bg .slide.on{animation:none}}
 
+
+.pcard{--mx:50%;--my:50%;position:relative;display:flex;flex-direction:column;gap:12px;border-radius:var(--radius);overflow:hidden;padding:14px 14px 20px;
+  background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .25s,border-color .25s}
+.pcard:hover{transform:translateY(-5px);border-color:var(--gold)}
+.pcard::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(260px circle at var(--mx) var(--my),rgba(255,208,0,.16),transparent 70%)}
+.pcard:hover::before{opacity:1}
+.pcard .pimg{position:relative;height:160px;border-radius:14px;overflow:hidden;background:var(--graphite-2);display:grid;place-items:center;font-size:3rem;color:var(--gold)}
+.pcard .pimg img{width:100%;height:100%;object-fit:cover}
+.pcard .tag{position:absolute;top:10px;left:10px}
+.pcard h3{font-size:1.05rem;font-weight:800;padding:0 6px}
+.pcard ul{list-style:none;display:grid;gap:8px;padding:0 6px;flex:1}
+.pcard li{position:relative;padding-left:22px;font-size:.86rem;color:#d9d9d9;line-height:1.45}
+.pcard li::before{content:"✓";position:absolute;left:0;color:var(--wa);font-weight:900}
+.pcard .btn{margin:6px 6px 0}
+
 /* Reveal */
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
 .rv.in{opacity:1;transform:none}
@@ -525,6 +564,18 @@ nav.links a.active{color:var(--gold)}
         <p>Nosso estoque muda todo dia. Toque na categoria e receba os modelos e valores atualizados direto no WhatsApp.</p>
       </div>
       <div class="cats" id="cats"></div>
+
+      <div class="sec-head rv" style="margin-top:64px">
+        <span class="eyebrow">Por que comprar</span>
+        <h2 id="prodTitle"></h2>
+        <p id="prodSub"></p>
+      </div>
+      <div class="carousel">
+        <button class="car-btn prev" id="prodPrev" aria-label="Produto anterior" type="button">‹</button>
+        <div class="offers" id="prods" tabindex="0" aria-label="Produtos selecionados (deslize para o lado)"></div>
+        <button class="car-btn next" id="prodNext" aria-label="Próximo produto" type="button">›</button>
+      </div>
+      <p class="swipe-hint" id="prodHint">Deslize para o lado para ver mais →</p>
     </div>
   </section>
 
@@ -727,16 +778,37 @@ nav.links a.active{color:var(--gold)}
     show(); setInterval(show,5200);
   }
 
-  // Carrossel lateral dos itens
-  const rail=$('#offers'), step=()=>Math.min(rail.clientWidth*0.8,360)+16;
-  $('#offPrev').onclick=()=>rail.scrollBy({left:-step(),behavior:'smooth'});
-  $('#offNext').onclick=()=>rail.scrollBy({left:step(),behavior:'smooth'});
-  rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$('#offNext').click()}if(e.key==='ArrowLeft'){e.preventDefault();$('#offPrev').click()}});
-  const upd=()=>{const max=rail.scrollWidth-rail.clientWidth-4;
-    $('#offPrev').style.visibility=rail.scrollLeft>4?'visible':'hidden';
-    $('#offNext').style.visibility=rail.scrollLeft<max?'visible':'hidden';
-    $('#swipeHint').style.display=(max<=0||rail.scrollLeft>20)?'none':''};
-  rail.addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); setTimeout(upd,100);
+  // Produtos selecionados (barra lateral)
+  $('#prodTitle').innerHTML = esc(C.textos.produtosTitulo).replace(/(\S+(?:\s\S+)?)$/,'<span>$1</span>');
+  $('#prodSub').textContent = C.textos.produtosSub;
+  const lista=(C.produtos||[]).filter(p=>p.ativo).slice(0,10);
+  if(lista.length){
+    $('#prods').innerHTML = lista.map(p=>`
+      <article class="pcard">
+        <div class="pimg">${p.imagem?`<img src="${esc(p.imagem)}" alt="${esc(p.titulo)}" loading="lazy">`:svg(p.icone||'sparkles')}${p.tag?`<span class="tag">${esc(p.tag)}</span>`:''}</div>
+        <h3>${esc(p.titulo)}</h3>
+        <ul>${p.porque.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+        <a class="btn btn-wa btn-sm" target="_blank" rel="noopener" href="${wa(C.textos.saudacao + 'saber mais sobre ' + p.titulo + '.')}">${svg('whatsapp')} ${esc(C.textos.botaoProduto)}</a>
+      </article>`).join('');
+    document.querySelectorAll('.pcard').forEach(el=>el.addEventListener('pointermove',e=>{
+      const r=el.getBoundingClientRect(); el.style.setProperty('--mx',(e.clientX-r.left)+'px'); el.style.setProperty('--my',(e.clientY-r.top)+'px')}));
+  } else { $('#prods').closest('.carousel').hidden=true; $('#prodHint').hidden=true; $('#prodTitle').parentElement.hidden=true; }
+
+  // Barras laterais (carrossel) — vale para itens e produtos
+  function rail(idRail,idPrev,idNext,idHint){
+    const r=$(idRail), pv=$(idPrev), nx=$(idNext), hint=$(idHint);
+    const step=()=>Math.min(r.clientWidth*0.8,360)+16;
+    pv.onclick=()=>r.scrollBy({left:-step(),behavior:'smooth'});
+    nx.onclick=()=>r.scrollBy({left:step(),behavior:'smooth'});
+    r.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();nx.click()}if(e.key==='ArrowLeft'){e.preventDefault();pv.click()}});
+    const upd=()=>{const max=r.scrollWidth-r.clientWidth-4;
+      pv.style.visibility=r.scrollLeft>4?'visible':'hidden';
+      nx.style.visibility=r.scrollLeft<max?'visible':'hidden';
+      hint.style.display=(max<=0||r.scrollLeft>20)?'none':''};
+    r.addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); setTimeout(upd,150);
+  }
+  rail('#offers','#offPrev','#offNext','#swipeHint');
+  rail('#prods','#prodPrev','#prodNext','#prodHint');
 
   // Atalhos (chips) e faixa animada
   $('#chips').innerHTML = C.categorias.map((c,i)=>`<a href="#cat-${i}">${esc(c.titulo)}</a>`).join('');
