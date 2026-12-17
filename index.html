@@ -494,7 +494,7 @@ nav.links a.active{color:var(--gold)}
   <div class="container nav">
     <a href="#topo" class="logo" aria-label="TopCell Imports" id="logo"></a>
     <nav class="links" aria-label="Principal">
-      <a href="#categorias">Categorias</a>
+      <a href="#categorias">Produtos</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#instagram">Instagram</a>
       <a href="#duvida">Dúvidas</a>
@@ -521,7 +521,7 @@ nav.links a.active{color:var(--gold)}
             <a class="btn btn-wa btn-lg" data-wa="geral" target="_blank" rel="noopener">
               <svg class="i" data-ico="whatsapp"></svg> Solicitar Cotação no WhatsApp
             </a>
-            <a class="btn btn-outline btn-lg" href="#categorias">Ver categorias</a>
+            <a class="btn btn-outline btn-lg" href="#categorias">Ver produtos</a>
           </div>
         </div>
         <div class="hero-visual" aria-hidden="true">
@@ -559,13 +559,6 @@ nav.links a.active{color:var(--gold)}
   <section id="categorias">
     <div class="container">
       <div class="sec-head rv">
-        <span class="eyebrow">Vitrine</span>
-        <h2>O que você <span>procura?</span></h2>
-        <p>Nosso estoque muda todo dia. Toque na categoria e receba os modelos e valores atualizados direto no WhatsApp.</p>
-      </div>
-      <div class="cats" id="cats"></div>
-
-      <div class="sec-head rv" style="margin-top:64px">
         <span class="eyebrow">Por que comprar</span>
         <h2 id="prodTitle"></h2>
         <p id="prodSub"></p>
@@ -648,7 +641,7 @@ nav.links a.active{color:var(--gold)}
       <div>
         <h4>Links rápidos</h4>
         <ul>
-          <li><a href="#categorias">Categorias</a></li>
+          <li><a href="#categorias">Produtos</a></li>
           <li><a href="#como-funciona">Como funciona</a></li>
           <li><a href="#instagram">Instagram</a></li>
           <li><a data-wa="geral" target="_blank" rel="noopener">WhatsApp</a></li>
@@ -729,7 +722,7 @@ nav.links a.active{color:var(--gold)}
   }
 
   // Categorias
-  $('#cats').innerHTML = C.categorias.map((c,i)=>`
+  if($('#cats')) $('#cats').innerHTML = C.categorias.map((c,i)=>`
     <article class="cat rv${c.larga?' larga':''}" id="cat-${i}">
       ${c.imagem?`<div class="cat-img"><img src="${esc(c.imagem)}" alt="${esc(c.titulo)}" loading="lazy"></div>`:`<div class="cat-ico">${svg(c.icone)}</div>`}
       <h3>${esc(c.titulo)}</h3>
@@ -811,7 +804,7 @@ nav.links a.active{color:var(--gold)}
   rail('#prods','#prodPrev','#prodNext','#prodHint');
 
   // Atalhos (chips) e faixa animada
-  $('#chips').innerHTML = C.categorias.map((c,i)=>`<a href="#cat-${i}">${esc(c.titulo)}</a>`).join('');
+  $('#chips').innerHTML = C.categorias.map(c=>`<a target="_blank" rel="noopener" href="${wa(C.textos.saudacao + (c.larga?'':'saber os ') + c.msg + '.')}">${esc(c.titulo)}</a>`).join('');
   const mq = C.categorias.filter(c=>!c.larga).map(c=>c.titulo).concat(['Pronta Entrega','Encomenda','Até 12x','Garantia']);
   const mqHTML = mq.map(t=>`<span>${esc(t)}</span>`).join('');
   $('#marq').innerHTML = mqHTML + mqHTML;
