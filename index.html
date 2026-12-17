@@ -55,7 +55,7 @@ const CONFIG = {
     "fotos/motos.jpg"
   ],
 
-  /* ── 2) DESTAQUE DA SEMANA (1 a 3 ofertas) ──────────────────────
+  /* ── 2) DESTAQUE DA SEMANA (até 8 itens) ──────────────────────
      • ativo: true  → aparece no site   |  false → some
      • Se TODAS estiverem false, a seção inteira some sozinha.
      • Sem preço: a caixinha sempre mostra "Verificar disponibilidade" (textos.disponibilidade)
@@ -235,7 +235,16 @@ h1{font-size:clamp(2rem,8vw,3.5rem);font-weight:900;line-height:1.1;letter-spaci
 
 /* Destaques */
 #destaques{padding-top:24px}
-.offers{display:grid;gap:18px}
+.carousel{position:relative}
+.offers{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scroll-behavior:smooth;padding:6px 20px 18px;margin:0 -20px;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--gold) transparent;outline:none}
+.offers::-webkit-scrollbar{height:6px}.offers::-webkit-scrollbar-thumb{background:var(--gold);border-radius:6px}
+.offers > .offer{flex:0 0 78%;max-width:340px;min-width:0;scroll-snap-align:start}
+.car-btn{display:none;position:absolute;top:45%;z-index:5;width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);
+  background:rgba(13,13,13,.85);color:var(--gold-2);font-size:1.6rem;line-height:1;cursor:pointer;transition:.2s}
+.car-btn:hover{background:var(--gold);color:#111}
+.car-btn.prev{left:-12px}.car-btn.next{right:-12px}
+.swipe-hint{text-align:center;color:var(--gray);font-size:.78rem;margin-top:2px}
 .offer{position:relative;border-radius:var(--radius);overflow:hidden;background:linear-gradient(160deg,rgba(245,184,0,.14),var(--glass) 55%);
   border:1px solid rgba(245,184,0,.45);padding:24px;display:flex;flex-direction:column;gap:12px;
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:transform .25s}
@@ -418,7 +427,8 @@ nav.links a.active{color:var(--gold)}
 @media(min-width:640px){
   .hero .cta-row{flex-direction:row}
   .badges{grid-template-columns:repeat(4,1fr)}
-  .offers{grid-template-columns:repeat(2,1fr)}
+  .car-btn{display:grid;place-items:center}
+  .swipe-hint{display:none}
   .cats{grid-template-columns:repeat(2,1fr)}
   .cat.larga{grid-column:1/-1}
   .steps{grid-template-columns:repeat(3,1fr)}
@@ -429,7 +439,6 @@ nav.links a.active{color:var(--gold)}
   section{padding:96px 0}
   nav.links{display:flex}
   .hero-grid{grid-template-columns:1.15fr .85fr}
-  .offers{grid-template-columns:repeat(3,1fr)}
   .cats{grid-template-columns:repeat(3,1fr)}
   .cat.larga{grid-column:1/-1;flex-direction:row;align-items:center;gap:24px}
   .cat.larga .btn{width:auto;white-space:nowrap}
@@ -498,7 +507,12 @@ nav.links a.active{color:var(--gold)}
         <h2 id="ofTitle"></h2>
         <p id="ofSub"></p>
       </div>
-      <div class="offers" id="offers"></div>
+      <div class="carousel">
+        <button class="car-btn prev" id="offPrev" aria-label="Item anterior" type="button">‹</button>
+        <div class="offers" id="offers" tabindex="0" aria-label="Itens disponíveis (deslize para o lado)"></div>
+        <button class="car-btn next" id="offNext" aria-label="Próximo item" type="button">›</button>
+      </div>
+      <p class="swipe-hint" id="swipeHint">Deslize para o lado para ver mais →</p>
     </div>
   </section>
 
@@ -649,11 +663,11 @@ nav.links a.active{color:var(--gold)}
   $('#ofEyebrow').textContent = C.textos.ofertasEyebrow;
   $('#ofTitle').innerHTML = esc(C.textos.ofertasTitulo).replace(/(\S+)$/,'<span>$1</span>');
   $('#ofSub').textContent = C.textos.ofertasSub;
-  const ativas = C.ofertas.filter(o=>o.ativo).slice(0,3);
+  const ativas = C.ofertas.filter(o=>o.ativo).slice(0,8);
   if(ativas.length){
     $('#destaques').hidden = false;
     $('#offers').innerHTML = ativas.map(o=>`
-      <article class="offer rv">
+      <article class="offer">
         <span class="tag">${esc(o.selo||'Oferta')}</span>
         <div class="offer-img">${o.imagem?`<img src="${esc(o.imagem)}" alt="${esc(o.titulo)}" loading="lazy">`:svg(o.icone||'sparkles').replace('class="i"','class="i" style="width:1em;height:1em"')}</div>
         <h3>${esc(o.titulo)}</h3>
@@ -712,6 +726,17 @@ nav.links a.active{color:var(--gold)}
       [...dots.children].forEach((d,i)=>d.classList.toggle('on',i===k)); k=(k+1)%sl.length};
     show(); setInterval(show,5200);
   }
+
+  // Carrossel lateral dos itens
+  const rail=$('#offers'), step=()=>Math.min(rail.clientWidth*0.8,360)+16;
+  $('#offPrev').onclick=()=>rail.scrollBy({left:-step(),behavior:'smooth'});
+  $('#offNext').onclick=()=>rail.scrollBy({left:step(),behavior:'smooth'});
+  rail.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();$('#offNext').click()}if(e.key==='ArrowLeft'){e.preventDefault();$('#offPrev').click()}});
+  const upd=()=>{const max=rail.scrollWidth-rail.clientWidth-4;
+    $('#offPrev').style.visibility=rail.scrollLeft>4?'visible':'hidden';
+    $('#offNext').style.visibility=rail.scrollLeft<max?'visible':'hidden';
+    $('#swipeHint').style.display=(max<=0||rail.scrollLeft>20)?'none':''};
+  rail.addEventListener('scroll',upd,{passive:true}); addEventListener('resize',upd); setTimeout(upd,100);
 
   // Atalhos (chips) e faixa animada
   $('#chips').innerHTML = C.categorias.map((c,i)=>`<a href="#cat-${i}">${esc(c.titulo)}</a>`).join('');
